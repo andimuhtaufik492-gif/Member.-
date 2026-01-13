@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> GOLDEN BARBER - Ultimate Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f2d06b;
+            --dark-bg: #111111;
+            --card-bg: #1a1a1a;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            background-image: url('https://www.transparenttextures.com/patterns/carbon-fibre.png'); /* Tekstur seperti gambar 3 */
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+        .gold-frame {
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            position: relative;
+            background: rgba(26, 26, 26, 0.9);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        .gold-frame::before {
+            content: "";
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border: 1px solid var(--gold-light);
+            border-radius: 25px;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        .btn-premium {
+            background: linear-gradient(135deg, #d4af37 0%, #8a6d3b 100%);
+            color: black;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-premium:hover { transform: scale(1.05); filter: brightness(1.2); }
+        .welcome-rainbow {
+            background: linear-gradient(to right, #ef4444, #eab308, #22c55e, #3b82f6, #a855f7, #ef4444);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+        .stempel-gold {
+            width: 50px; height: 50px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.5);
+            font-weight: bold; color: var(--gold);
+        }
+        .stempel-filled {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 15px var(--gold);
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="p-4 flex flex-col items-center">
+
+    <div class="mb-8 text-center">
+        <h1 class="text-3xl font-black text-yellow-500 tracking-widest uppercase flex items-center gap-3">
+            <i class="fas fa-cut"></i> GOLDEN BARBER <i class="fas fa-cut"></i>
+        </h1>
+    </div>
+
+    <div class="w-full max-w-md space-y-6">
+
+        <div id="page-start" class="gold-frame p-8 text-center space-y-6">
+            <h2 class="text-xl font-bold uppercase gold-text">Exclusive Membership</h2>
+            <div class="space-y-4">
+                <button onclick="nav('page-login')" class="w-full btn-premium py-4">Masuk Member</button>
+                <button onclick="nav('page-reg')" class="w-full border border-yellow-500 text-yellow-500 py-4 rounded-full font-bold">Daftar Baru</button>
+            </div>
+            <button onclick="adminLogin()" class="text-[10px] text-gray-600 uppercase tracking-widest">Akses Admin Panel</button>
+        </div>
+
+        <div id="page-login" class="gold-frame p-8 hidden space-y-4">
+            <h2 class="text-center font-black text-yellow-500 uppercase">Login</h2>
+            <input type="text" id="lNama" placeholder="Nama Member" class="w-full p-3 bg-neutral-800 border-b border-yellow-500 outline-none">
+            <input type="number" id="lWA" placeholder="Nomor WhatsApp" class="w-full p-3 bg-neutral-800 border-b border-yellow-500 outline-none">
+            <button onclick="doLogin()" class="w-full btn-premium py-3 mt-4">Masuk</button>
+            <button onclick="nav('page-start')" class="w-full text-xs text-gray-500">Kembali</button>
+        </div>
+
+        <div id="page-reg" class="gold-frame p-8 hidden space-y-3">
+            <h2 class="text-center font-black text-yellow-500 uppercase">Pendaftaran</h2>
+            <input type="text" id="rNama" placeholder="Nama Lengkap" class="w-full p-3 bg-neutral-800 border-b border-yellow-500 outline-none">
+            <input type="text" id="rAlamat" placeholder="Alamat" class="w-full p-3 bg-neutral-800 border-b border-yellow-500 outline-none">
+            <input type="number" id="rWA" placeholder="WhatsApp Aktif" class="w-full p-3 bg-neutral-800 border-b border-yellow-500 outline-none">
+            <button onclick="doReg()" class="w-full btn-premium py-3 mt-4">Kirim Data & Verifikasi</button>
+        </div>
+
+        <div id="page-verify" class="gold-frame p-8 hidden text-center space-y-4">
+            <i class="fas fa-shield-alt text-4xl text-yellow-500"></i>
+            <p class="text-sm">Masukkan kode dari Admin:</p>
+            <input type="text" id="vInp" class="w-full p-4 text-center text-2xl font-bold bg-neutral-800 border border-yellow-500 rounded-xl">
+            <button onclick="doVerify()" class="w-full btn-premium py-3">Aktifkan Member</button>
+        </div>
+
+        <div id="page-member" class="hidden space-y-6">
+            <div class="gold-frame p-6 text-center">
+                <h2 class="welcome-rainbow text-xl font-black mb-4 uppercase">Selamat Datang Member Baru</h2>
+                <div class="w-24 h-24 mx-auto rounded-full border-4 border-yellow-500 overflow-hidden mb-3">
+                    <img id="mProfil" src="https://via.placeholder.com/150" class="w-full h-full object-cover">
+                </div>
+                <h3 id="mDispNama" class="text-xl font-bold uppercase">NAMA ANDA</h3>
+                <p id="mDispID" class="text-yellow-500 text-xs font-mono mb-4">#ID-000</p>
+                
+                <div class="bg-black/40 p-4 rounded-xl border border-yellow-900/50">
+                    <p class="text-[10px] text-yellow-200 mb-3 uppercase font-bold">Loyalty Card: 7x Cukur = 1x Gratis</p>
+                    <div id="stempelBox" class="flex flex-wrap justify-center gap-2"></div>
+                </div>
+            </div>
+
+            <div class="gold-frame p-6">
+                <h3 class="text-yellow-500 font-bold mb-4 uppercase border-b border-yellow-900 pb-2">Katalog Model Rambut</h3>
+                <div id="modelList" class="grid grid-cols-2 gap-3 mb-6"></div>
+
+                <h3 class="text-yellow-500 font-bold mb-4 uppercase border-b border-yellow-900 pb-2">Produk Barmarker</h3>
+                <div id="produkList" class="space-y-3"></div>
+            </div>
+
+            <button onclick="location.reload()" class="w-full text-gray-600 text-[10px] uppercase">Logout</button>
+        </div>
+
+        <div id="page-admin" class="hidden space-y-6">
+            <div class="gold-frame p-6 space-y-4">
+                <h2 class="text-red-500 font-bold uppercase flex justify-between">Admin Control <button onclick="location.reload()" class="text-xs text-white">X</button></h2>
+                
+                <div class="border-t border-neutral-700 pt-4">
+                    <p class="text-xs font-bold text-yellow-500 mb-2">TAMBAH MODEL RAMBUT</p>
+                    <input type="file" id="admModelFile" class="text-xs mb-2">
+                    <input type="text" id="admModelNama" placeholder="Nama Model" class="w-full p-2 bg-neutral-800 text-xs mb-2">
+                    <button onclick="uploadModel()" class="w-full bg-blue-600 py-2 rounded text-xs font-bold">POST MODEL</button>
+                </div>
+
+                <div class="border-t border-neutral-700 pt-4">
+                    <p class="text-xs font-bold text-yellow-500 mb-2">TAMBAH PRODUK</p>
+                    <input type="file" id="admProdFile" class="text-xs mb-2">
+                    <input type="text" id="admProdNama" placeholder="Nama Produk" class="w-full p-2 bg-neutral-800 text-xs mb-2">
+                    <input type="text" id="admProdHarga" placeholder="Harga" class="w-full p-2 bg-neutral-800 text-xs mb-2">
+                    <button onclick="uploadProduk()" class="w-full bg-green-600 py-2 rounded text-xs font-bold">POST PRODUK</button>
+                </div>
+            </div>
+
+            <div class="gold-frame p-4">
+                <h3 class="text-xs font-bold mb-3 uppercase">Daftar Member (Scroll)</h3>
+                <div id="admMemberList" class="max-h-60 overflow-y-auto space-y-2"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const WA_ADMIN = "6285823722931";
+        const PASS_ADMIN = "andireski12";
+
+        let db_member = JSON.parse(localStorage.getItem('gb_members')) || [];
+        let db_model = JSON.parse(localStorage.getItem('gb_models')) || [];
+        let db_produk = JSON.parse(localStorage.getItem('gb_produk')) || [];
+        let currentSesi = null;
+
+        function nav(id) {
+            document.querySelectorAll('body > div > div').forEach(d => d.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        // REG & VERIFY
+        function doReg() {
+            const n = document.getElementById('rNama').value;
+            const w = document.getElementById('rWA').value;
+            if(!n || !w) return alert("Isi data!");
+            
+            const vCode = Math.floor(1000 + Math.random() * 9000);
+            const user = { id: Date.now().toString().slice(-4), nama: n, wa: w, stempel: 0, verified: false, vCode };
+            
+            db_member.push(user);
+            save();
+            
+            window.open(`https://wa.me/${WA_ADMIN}?text=Halo Admin, saya daftar member baru. Nama: ${n}. Kirim kode verifikasi: ${vCode}`, '_blank');
+            currentSesi = user;
+            nav('page-verify');
+        }
+
+        function doVerify() {
+            if(document.getElementById('vInp').value == currentSesi.vCode) {
+                currentSesi.verified = true;
+                save();
+                alert("Aktif! Silahkan Login.");
+                nav('page-login');
+            } else { alert("Kode Salah!"); }
+        }
+
+        function doLogin() {
+            const n = document.getElementById('lNama').value;
+            const w = document.getElementById('lWA').value;
+            const found = db_member.find(m => m.nama == n && m.wa == w);
+            
+            if(found) {
+                if(!found.verified) { currentSesi = found; return nav('page-verify'); }
+                currentSesi = found;
+                showDash();
+            } else { alert("Data tidak ada!"); }
+        }
+
+        function showDash() {
+            nav('page-member');
+            document.getElementById('mDispNama').innerText = currentSesi.nama;
+            document.getElementById('mDispID').innerText = "#ID-" + currentSesi.id;
+            
+            // Render Stempel
+            let h = '';
+            for(let i=1; i<=7; i++) {
+                const cls = i <= currentSesi.stempel ? 'stempel-filled' : '';
+                h += `<div class="stempel-gold ${cls}">${i <= currentSesi.stempel ? '✓' : i}</div>`;
+            }
+            document.getElementById('stempelBox').innerHTML = h;
+            
+            renderContent();
+        }
+
+        function renderContent() {
+            // Render Model
+            document.getElementById('modelList').innerHTML = db_model.map(m => `
+                <div class="bg-neutral-800 rounded-lg overflow-hidden border border-yellow-900">
+                    <img src="${m.img}" class="w-full h-32 object-cover">
+                    <p class="p-2 text-[10px] font-bold text-center uppercase">${m.nama}</p>
+                </div>
+            `).join('');
+
+            // Render Produk
+            document.getElementById('produkList').innerHTML = db_produk.map(p => `
+                <div class="flex items-center gap-3 bg-neutral-800 p-2 rounded-lg border border-yellow-900">
+                    <img src="${p.img}" class="w-12 h-12 rounded object-cover">
+                    <div class="flex-1">
+                        <p class="text-[10px] font-bold uppercase">${p.nama}</p>
+                        <p class="text-yellow-500 font-bold text-xs">Rp ${p.harga}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ADMIN LOGIC
+        function adminLogin() {
+            if(prompt("Sandi Admin:") === PASS_ADMIN) {
+                nav('page-admin');
+                renderAdmin();
+            }
+        }
+
+        function uploadModel() {
+            const file = document.getElementById('admModelFile').files[0];
+            const nama = document.getElementById('admModelNama').value;
+            if(!file || !nama) return alert("Pilih foto & nama!");
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                db_model.unshift({ nama, img: e.target.result });
+                save();
+                renderAdmin();
+                alert("Model Terpasang!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function uploadProduk() {
+            const file = document.getElementById('admProdFile').files[0];
+            const nama = document.getElementById('admProdNama').value;
+            const harga = document.getElementById('admProdHarga').value;
+            if(!file || !nama) return alert("Lengkapi!");
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                db_produk.unshift({ nama, harga, img: e.target.result });
+                save();
+                renderAdmin();
+                alert("Produk Terpasang!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderAdmin() {
+            document.getElementById('admMemberList').innerHTML = db_member.map((m, idx) => `
+                <div class="bg-neutral-900 p-3 rounded flex justify-between items-center text-xs border border-neutral-800">
+                    <div><b>${m.nama}</b> <br> <span class="text-gray-500">Stempel: ${m.stempel}</span></div>
+                    <div class="flex gap-1">
+                        <button onclick="upStempel(${idx})" class="bg-yellow-600 px-2 py-1 rounded"> + </button>
+                        <button onclick="delMember(${idx})" class="bg-red-600 px-2 py-1 rounded"> X </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function upStempel(i) { db_member[i].stempel = (db_member[i].stempel + 1) % 8; save(); renderAdmin(); }
+        function delMember(i) { if(confirm("Hapus?")) { db_member.splice(i, 1); save(); renderAdmin(); } }
+        function save() {
+            localStorage.setItem('gb_members', JSON.stringify(db_member));
+            localStorage.setItem('gb_models', JSON.stringify(db_model));
+            localStorage.setItem('gb_produk', JSON.stringify(db_produk));
+        }
+    </script>
+</body>
+</html>
